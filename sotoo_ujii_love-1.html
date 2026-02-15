@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sotoo ❤️ Ujii</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+#opening {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #ff1e4d;
+}
+
+.gallery {
+    display: none;
+    padding: 30px;
+}
+
+.photo {
+    margin: 40px 0;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s;
+}
+
+.photo img {
+    width: 280px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: 0.5s;
+}
+
+.photo img:hover {
+    transform: scale(1.07);
+}
+
+.caption {
+    color: white;
+    margin-top: 15px;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.heart {
+    position: fixed;
+    color: red;
+    font-size: 20px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10px); }
+    100% { transform: translateY(100vh); }
+}
+
+#countdown {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="music" style="display:none;">
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/9qYhFf9QK3E?autoplay=1&loop=1&playlist=9qYhFf9QK3E"
+frameborder="0"
+allow="autoplay">
+</iframe>
+</div>
+
+<div id="opening">
+    <h1>Sotoo ❤️ Ujii</h1>
+    <p>
+        Dari 30 Oktober… sampai selamanya.  
+        Ini bukan cuma foto, ini perjalanan kita.
+    </p>
+    <button onclick="startGallery()">Masuk ke Kenangan 💕</button>
+</div>
+
+<div class="gallery" id="gallery">
+    <div id="countdown"></div>
+
+    <div class="photo">
+        <img src="https://drive.google.com/uc?export=view&id=1xY6X30i5GTeV6gSKOd2opYHKT8R6pcam">
+        <div class="caption">30 Oktober, hari dimana semuanya dimulai 🤍</div>
+    </div>
+
+    <div class="photo">
+        <img src="https://drive.google.com/uc?export=view&id=15BeepfOORJjvkboP_NBqgOf5ofX3j0xh">
+        <div class="caption">Senyum kamu selalu jadi rumah 💕</div>
+    </div>
+
+    <div class="photo">
+        <img src="https://drive.google.com/uc?export=view&id=1s4Ix9_4cIPstu8IEXMw8Rg5uPIwBI5qk">
+        <div class="caption">Kita bukan sempurna, tapi kita saling memilih 💗</div>
+    </div>
+
+</div>
+
+<script>
+function startGallery(){
+    document.getElementById("opening").style.display = "none";
+    document.getElementById("gallery").style.display = "block";
+    document.getElementById("music").style.display = "block";
+    revealPhotos();
+}
+
+function revealPhotos() {
+    const photos = document.querySelectorAll('.photo');
+    photos.forEach((photo, index) => {
+        setTimeout(() => {
+            photo.classList.add('show');
+        }, index * 800);
+    });
+}
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.innerText = "❤️";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}, 500);
+
+const targetDate = new Date("October 30, 2026 00:00:00").getTime();
+
+setInterval(function(){
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    document.getElementById("countdown").innerHTML =
+        "Menuju 30 Oktober berikutnya: " + days + " hari lagi 💖";
+}, 1000);
+</script>
+
+</body>
+</html>
